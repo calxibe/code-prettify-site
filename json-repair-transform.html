@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="consent.css?v=20260826-2" />
   <script src="site.js?v=20261001-1" defer></script>
   <script src="feature-guide.js?v=20260906-2" defer></script>
-  <script src="tools-online.min.js?v=9b009ad1" defer></script>
+  <script src="tools-online.min.js?v=be4e0e6b" defer></script>
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -132,13 +132,13 @@
 
   <main id="main-content" class="feature-detail-main">
     <nav class="feature-breadcrumb" aria-label="Breadcrumb"><a href="/">CodePrettify</a><span aria-hidden="true">/</span><span>JSON Repair &amp; Transform</span></nav>
-<section class="code-tool-hero"><span class="feature-detail-eyebrow">Free online developer tool</span><h1>Repair JSON with a visible change report</h1><p class="feature-detail-lead">Fix copied logs, Python-style values, comments, and almost-JSON directly in your browser. Uses the same repair engine as the extension, with repair details, JSON Lines salvage, and format-preserving downloads.</p></section><section class="code-tool online-tool" id="online-tool" data-online-tool="repair" data-input-limit="10485760" data-worker="tools-data-worker.min.js?v=f1fa4e55" aria-labelledby="tool-title">
+<section class="code-tool-hero"><span class="feature-detail-eyebrow">Free online developer tool</span><h1>Repair JSON with a visible change report</h1><p class="feature-detail-lead">Fix copied logs, Python-style values, comments, and almost-JSON directly in your browser. Uses the same repair engine as the extension, with repair details, JSON Lines salvage, and format-preserving downloads.</p></section><section class="code-tool online-tool" id="online-tool" data-online-tool="repair" data-input-limit="10485760" data-worker="tools-data-worker.min.js?v=622ed31a" aria-labelledby="tool-title">
  <h2 id="tool-title" class="sr-only">Repair JSON</h2>
  <noscript><p class="code-tool-notice">Enable JavaScript to run this tool. The instructions and examples below remain available.</p></noscript>
  <fieldset disabled><legend class="sr-only">Repair JSON controls</legend>
  <div class="code-tool-toolbar"><div class="code-tool-actions"><button class="btn btn-primary" type="button" data-generate>Repair JSON</button><button class="btn btn-secondary" type="button" data-example>Load example</button><button class="btn btn-secondary" type="button" data-clear>Clear</button></div></div>
  <div class="online-repair-options"><label class="online-checkbox" for="repair-salvage"><input id="repair-salvage" type="checkbox" data-tool-input="allowPartialRecords" aria-describedby="repair-salvage-note" />Salvage valid JSON Lines records when some records are invalid</label><label for="repair-indent">Indentation<select id="repair-indent" data-tool-input="indentSize"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="8">8 spaces</option></select></label></div>
- <p class="code-tool-footnote" id="repair-salvage-note">Salvage is off by default. Enabling it excludes invalid records and lists their source lines in the report. JSON Lines stays line-delimited in the output.</p>
+ <p class="code-tool-footnote" id="repair-salvage-note">Salvage is off by default. Enabling it excludes invalid records and lists their source lines in the report. Select a reported line number to highlight that record in the input. JSON Lines stays line-delimited in the output.</p>
  <div class="code-tool-editors"><div class="code-tool-pane"><label for="repair-input">JSON-like input</label><textarea id="repair-input" data-tool-input="input" autocomplete="off" autocapitalize="off" spellcheck="false" wrap="off" aria-describedby="tool-status tool-limits">Captured payload:
 ```json
 { customer: 'Ada', active: True, note: None, items: [1, 2,], }

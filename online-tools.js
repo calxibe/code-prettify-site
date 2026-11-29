@@ -61,13 +61,37 @@
     }
   }
 
+  function selectRepairLine(lineNumber) {
+    const input = document.getElementById("repair-input");
+    const source = input.value;
+    let start = 0;
+    let lines = 1;
+    for (let pos = source.indexOf("\n"); pos !== -1; pos = source.indexOf("\n", pos + 1)) {
+      if (++lines === lineNumber) start = pos + 1;
+    }
+    const end = source.indexOf("\n", start);
+    input.focus();
+    input.setSelectionRange(start, end === -1 ? source.length : end);
+    // The input has wrapping disabled, so every source line occupies one row.
+    input.scrollTop = (lineNumber - 0.5) / lines * input.scrollHeight - input.clientHeight / 2;
+    input.scrollLeft = 0;
+  }
+
   function showDiscarded(records, excluded) {
     if (!records?.length) return;
     appendItem(report, "h3", excluded ? "Excluded source lines" : "Invalid source lines — no output produced");
     const list = document.createElement("ul");
     for (const item of records.slice(0, 100)) {
       const row = document.createElement("li");
-      appendItem(row, "strong", `Line ${item.line}: ${item.message}`);
+      const heading = appendItem(row, "strong", "");
+      const link = appendItem(heading, "a", `Line ${item.line}`);
+      link.href = "#repair-input";
+      link.setAttribute("aria-label", `Select line ${item.line} in the input`);
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        selectRepairLine(item.line);
+      });
+      heading.append(`: ${item.message}`);
       appendItem(row, "pre", item.preview, "online-repair-source");
       list.append(row);
     }
@@ -80,7 +104,8 @@
     if (kind !== "repair") return;
     if (error.details?.cause) appendItem(report, "p", error.details.cause);
     if (error.details?.discarded?.length) {
-      appendItem(report, "p", `${error.details.validRecordCount} valid records were found. Fix the invalid lines, or explicitly enable partial-record salvage to exclude them.`);
+      const count = error.details.validRecordCount;
+      appendItem(report, "p", `${count} valid ${count === 1 ? "record was" : "records were"} found. Fix the invalid lines, or explicitly enable partial-record salvage to exclude them.`);
       showDiscarded(error.details.discarded, false);
     }
   }
@@ -176,7 +201,7 @@
   tool.querySelector("[data-clear]").addEventListener("click", () => {
     reset();
     inputs.filter(input => input.tagName === "TEXTAREA").forEach(input => { input.value = ""; });
-    if (kind === "repair") tool.querySelector("[data-tool-input=allowPartialRecords]").checked = false;
+    inputs.filter(input => input.type === "checkbox").forEach(input => { input.checked = input.defaultChecked; });
     setStatus("Cleared. Paste a new sample or load the example.");
     inputs.find(input => input.tagName === "TEXTAREA").focus();
   });

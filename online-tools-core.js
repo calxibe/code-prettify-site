@@ -6,13 +6,13 @@
   const MAX_DEPTH = 40;
   const LIMITS = { maxInputChars: MAX_CHARS, maxOutputChars: 1000000, maxNodes: MAX_NODES };
 
-  function checkShape(value) {
+  function checkShape(value, label) {
     const pending = [[value, 0]];
     let count = 0;
     while (pending.length) {
       const [item, depth] = pending.pop();
-      if (++count > MAX_NODES) throw new Error("Use a sample with at most 10,000 values.");
-      if (depth > MAX_DEPTH) throw new Error("Use a sample with at most 40 nesting levels.");
+      if (++count > MAX_NODES) throw new Error(`${label}: use a sample with at most 10,000 values.`);
+      if (depth > MAX_DEPTH) throw new Error(`${label}: use a sample with at most 40 nesting levels.`);
       if (item && typeof item === "object") {
         for (const child of Object.values(item)) pending.push([child, depth + 1]);
       }
@@ -24,7 +24,7 @@
     if (source.length > MAX_CHARS) throw new Error(`${label}: limit input to 100,000 characters.`);
     let value;
     try { value = JSON.parse(source); } catch (error) { throw new Error(`${label}: ${error.message}`); }
-    checkShape(value);
+    checkShape(value, label);
     // Refuse JSON numbers that JavaScript would silently round or turn into Infinity.
     try { root.CodePrettifyStructuredWorkbench.repair(source, LIMITS); }
     catch (error) { throw new Error(`${label}: ${error.message}`); }
@@ -77,7 +77,7 @@
   }
 
   function arrayDiff(payload) {
-    const key = String(payload.key || "").trim();
+    const key = String(payload.key || "");
     if (!key || key.length > 80) throw new Error("Enter a top-level identity field of 1–80 characters, such as id or sku.");
     const left = indexRecords(strictJson(payload.before, "Before"), key, "Before");
     const right = indexRecords(strictJson(payload.after, "After"), key, "After");
