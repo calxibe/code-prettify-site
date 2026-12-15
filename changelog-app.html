@@ -6,7 +6,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>App Changelog - CodePrettify</title>
-    <meta name="description" content="See what changed in the CodePrettify Windows app. Version 2.0.23 fixes CSV, TSV and XML conversion, JSON array transforms and timestamps." />
+    <meta name="description" content="See what changed in the CodePrettify Windows app. Version 2.0.24 fixes how diff views display and copy code with Windows line endings." />
     <meta name="application-name" content="CodePrettify" />
     <meta name="apple-mobile-web-app-title" content="CodePrettify" />
     <meta name="theme-color" content="#0a0b0f" media="(prefers-color-scheme: dark)" />
@@ -22,13 +22,13 @@
     <meta property="og:locale" content="en_US" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="App Changelog - CodePrettify" />
-    <meta property="og:description" content="See what changed in the CodePrettify Windows app. Version 2.0.23 fixes CSV, TSV and XML conversion, JSON array transforms and timestamps." />
+    <meta property="og:description" content="See what changed in the CodePrettify Windows app. Version 2.0.24 fixes how diff views display and copy code with Windows line endings." />
     <meta property="og:url" content="https://prettify.cloud/changelog-app.html" />
     <meta property="og:image" content="https://prettify.cloud/img/screenshots/feature-stats-diagnostics.png" />
     <meta property="og:image:alt" content="CodePrettify statistics and diagnostics panel showing warnings, request metadata, and document metrics" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="App Changelog - CodePrettify" />
-    <meta name="twitter:description" content="See what changed in the CodePrettify Windows app. Version 2.0.23 fixes CSV, TSV and XML conversion, JSON array transforms and timestamps." />
+    <meta name="twitter:description" content="See what changed in the CodePrettify Windows app. Version 2.0.24 fixes how diff views display and copy code with Windows line endings." />
     <meta name="twitter:image" content="https://prettify.cloud/img/screenshots/feature-stats-diagnostics.png" />
   <link rel="preload" as="font" type="font/woff2" href="fonts/inter-latin.woff2" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="fonts/jetbrains-mono-latin.woff2" crossorigin />
@@ -97,11 +97,24 @@
         </a>
       </div>
 
+      <!-- Version 2.0.24 -->
+      <article class="version-card" id="release-v2-0-24">
+        <div class="version-header">
+          <h2 class="version-number">v2.0.24</h2>
+          <span class="version-badge badge-latest">Latest</span>
+          <span class="version-date">December 2026</span>
+        </div>
+        <div class="version-body"><div class="version-section"><h3>Fixed</h3>
+          <ul class="feature-list">
+            <li>Diff views hide ordinary Windows line endings. You can copy selected code with Ctrl+C without an extra carriage return at the end.</li>
+          </ul>
+        </div></div>
+      </article>
+
       <!-- Version 2.0.23 -->
       <article class="version-card" id="release-v2-0-23">
         <div class="version-header">
           <h2 class="version-number">v2.0.23</h2>
-          <span class="version-badge badge-latest">Latest</span>
           <span class="version-date">December 2026</span>
         </div>
         <div class="version-body"><div class="version-section"><h3>Fixed</h3>
